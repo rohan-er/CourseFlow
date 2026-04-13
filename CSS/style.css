@@ -1,0 +1,428 @@
+/* style.css - External Stylesheet for Course Manager */
+/* Utilizing #ABD1C6 and #312F2C (dark charcoal) */
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff; */ #F8F9FA*/
+    color: #312F2C;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* All text centered globally */
+body, main, section, .container, .content, h1, h2, h3, p, table, form, .contact-info, .form-group {
+    text-align: center;
+}
+
+/* For table cells to ensure centered text */
+th, td {
+    text-align: center;
+}
+
+/* Input fields also centered to satisfy text-center requirement */
+input, select, textarea, button {
+    text-align: center;
+}
+
+/* Layout Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* Semantic Header */
+header {
+    background-color: #ABD1C6;
+    color: #312F2C;
+    padding: 1.5rem 0;
+    border-bottom: 4px solid #312F2C;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #312F2C;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;        /* enables horizontal scroll on small screens */
+    white-space: nowrap;     /* prevents wrapping */
+    -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: max-content;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 1rem 1.8rem;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Hover effect for navigation links */
+nav ul li a:hover {
+    background-color: #95c4b5c6; */ #ABD1C6 / #86A39A */
+    color: #312F2C;
+    font-weight: bold;
+    transform: translateY(-2px);
+}
+
+/* Active page indicator */
+nav ul li a.active {
+    background-color: #ABD1C6 ;
+    color: #312F2C;
+    border-bottom: 3px solid #312F2C;
+}
+
+/* Responsive: on small screens, make navbar scrollable & reduce height */
+@media (max-width: 768px) {
+    nav ul {
+        justify-content: flex-start;  /* align to left for scrolling */
+    }
+    
+    nav ul li a {
+        padding: 0.75rem 1.2rem;      /* smaller padding on mobile */
+        font-size: 1rem;
+    }
+}
+
+/* Main content area */
+main {
+    flex: 1;
+    padding: 2.5rem 0;
+}
+
+/* Section styling */
+section {
+    margin-bottom: 2.5rem;
+    background: #e0f1eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    transition: transform 0.2s ease;
+}
+
+section:hover {
+    transform: translateY(-3px);
+}
+
+/* Headings */
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #312F2C;
+    border-bottom: 3px solid #ABD1C6;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    color: #312F2C;
+}
+
+/* Table Styling (My Courses) */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.course-table th,
+.course-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.course-table th {
+    background-color: #ABD1C6;
+    color: #312F2C;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.course-table tr {
+    transition: background-color 0.3s ease;
+}
+
+.course-table tr:hover {
+    background-color: #F0F7F4;
+    cursor: pointer;
+}
+
+.course-table td {
+    color: #312F2C;
+}
+
+/* Form Styling (Add Course) */
+.form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: #312F2C;
+    font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #FFFFFF;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ABD1C6;
+    box-shadow: 0 0 0 3px rgba(171, 209, 198, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-submit {
+    background-color: #312F2C;
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 250px;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    background-color: #ABD1C6;
+    color: #312F2C;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Contact Page Styles */
+.contact-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #ABD1C6;
+}
+
+.contact-info p {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.contact-info strong {
+    color: #312F2C;
+    background: #ABD1C6;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+}
+
+/* Home page specific cards */
+.welcome-text {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.feature-cards {
+    display: flex;
+    gap: 1.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.card {
+    background: #FEFEFE;
+    padding: 1.5rem;
+    border-radius: 20px;
+    width: 250px;
+    transition: all 0.3s ease;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ABD1C6;
+    box-shadow: 0 15px 25px rgba(171, 209, 198, 0.2);
+}
+
+.card h3 {
+    color: #312F2C;
+    margin-bottom: 0.8rem;
+}
+
+.card p {
+    color: #4A4A4A;
+}
+
+/* Footer */
+footer {
+    background-color: #312F2C;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+    border-top: 4px solid #ABD1C6;
+}
+
+footer p {
+    text-align: center;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav ul li a {
+        padding: 0.75rem 1rem;
+        width: 100%;
+        text-align: center;
+    }
+    
+    section {
+        padding: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+    }
+    
+    .course-table th,
+    .course-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .form-container {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .contact-info p {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .feature-cards {
+        gap: 1rem;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .course-table th,
+    .course-table td {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.3rem;
+    }
+}
