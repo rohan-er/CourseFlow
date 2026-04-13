@@ -68,21 +68,27 @@ nav {
     top: 0;
     z-index: 100;
     overflow-x: auto;        /* enables horizontal scroll on small screens */
+    overflow-y: hidden;
     white-space: nowrap;     /* prevents wrapping */
     -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+    scrollbar-width: thin; /* for Firefox users like myself ༼;´༎ຶ ۝ ༎ຶ༽ */
 }
 
 nav ul {
     display: flex;
+    flex-direction: row !important;  /* force horizontal */
     justify-content: center;
     list-style: none;
     padding: 0;
     margin: 0;
     min-width: max-content;
+    width: 100%;
 }
 
 nav ul li {
+    display: inline-block;
     margin: 0;
+    float: none; /* To clear any old floats */
 }
 
 nav ul li a {
@@ -94,6 +100,7 @@ nav ul li a {
     transition: all 0.15s ease-in-out;
     font-size: 1.1rem;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 /* Hover effect for navigation links */
@@ -113,8 +120,13 @@ nav ul li a.active {
 
 /* Responsive: on small screens, make navbar scrollable & reduce height */
 @media (max-width: 768px) {
+    nav {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
     nav ul {
         justify-content: flex-start;  /* align to left for scrolling */
+        flex-direction: row !important; /* double-force just to make sure (ʃᵕ̩̩ ᵕ̩̩) */
     }
     
     nav ul li a {
@@ -122,8 +134,7 @@ nav ul li a.active {
         font-size: 1rem;
     }
 }
-
-/* For very tiny screens */
+/* for tiny screens*/
 @media (max-width: 480px) {
     nav ul li a {
         padding: 0.7rem 1rem;
